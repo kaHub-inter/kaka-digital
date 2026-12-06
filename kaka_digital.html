@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAKA Digital | เว็บแอปและเทมเพลตดิจิทัล — เครื่องมือช่วยชีวิตและการทำงาน</title>
+  <meta name="description" content="KAKA Digital รวมเว็บแอป เครื่องมือวางแผนการเงิน ชุดคำสั่ง AI และเทมเพลตดิจิทัลสำเร็จรูป ใช้งานง่ายบนมือถือ ลดเวลาทำงานและจัดระเบียบชีวิต" />
+
+  <!-- Open Graph / Social Share Tags (สำหรับแชร์ลิงก์ Netlify ลง LINE, TikTok, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KAKA Digital | เว็บแอปและเทมเพลตดิจิทัล" />
+  <meta property="og:description" content="เปลี่ยนเรื่องยุ่งยากในชีวิตและการทำงานให้กลายเป็นเรื่องง่าย ด้วยเว็บแอปคำนวณธุรกิจ วางแผนการเงิน ชุดคำสั่ง AI และเทมเพลตภาษาไทย ใช้ง่ายบนมือถือ" />
+  <meta property="og:site_name" content="KAKA Digital" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#3B097D" />
+
+  <!-- Custom SVG Favicon สำหรับแท็บเบราว์เซอร์และมือถือ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233B097D'/%3E%3Cpath d='M50 14C27.9 14 12 28.2 12 47.5C12 66.8 27.9 81 50 81C54.8 81 59.4 80.3 63.6 79.1L77.5 86.2C79.4 87.2 81.5 85.4 80.8 83.4L76.3 71.1C83.7 64.9 88 56.7 88 47.5C88 28.2 72.1 14 50 14Z' fill='%23FF9419'/%3E%3Crect x='33' y='37' width='8.5' height='14.5' rx='4.25' fill='%233B097D'/%3E%3Crect x='58.5' y='37' width='8.5' height='14.5' rx='4.25' fill='%233B097D'/%3E%3Cpath d='M38.5 56.5C41.5 61.5 45.8 63.5 50 63.5C54.2 63.5 58.5 61.5 61.5 56.5' stroke='%233B097D' stroke-width='5.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Prompt (Headings) & Sarabun (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            kaka: {
+              lavender: '#E9DDFB',
+              softbg: '#F4EEFD',
+              purple: '#440B8D',
+              deep: '#3B097D',
+              midpurple: '#6B21A8',
+              orange: '#FF9419',
+              orangehover: '#F08205',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth touch behavior */
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #F4EEFD;
+      color: #24064C;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Hide scrollbar for horizontal category filter on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Line clamp utility for clean 2-line product descriptions */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Subtle modal animation */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Floating gentle animation for Hero 3D SVG illustration */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#440B8D] selection:text-white flex flex-col min-h-screen">
+
+  <!-- ==================== 1. STICKY MOBILE HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#DCCBFA] shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- KAKA Digital Brand Identity with Custom SVG Orange Speech-Bubble Mascot -->
+      <a href="#" class="flex items-center gap-3 group min-w-0">
+        <!-- App Icon Badge -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#3B097D] flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M50 14C27.9 14 12 28.2 12 47.5C12 66.8 27.9 81 50 81C54.8 81 59.4 80.3 63.6 79.1L77.5 86.2C79.4 87.2 81.5 85.4 80.8 83.4L76.3 71.1C83.7 64.9 88 56.7 88 47.5C88 28.2 72.1 14 50 14Z" fill="#FF9419"/>
+            <rect x="33" y="37" width="8.5" height="14.5" rx="4.25" fill="#3B097D"/>
+            <rect x="58.5" y="37" width="8.5" height="14.5" rx="4.25" fill="#3B097D"/>
+            <path d="M38.5 56.5C41.5 61.5 45.8 63.5 50 63.5C54.2 63.5 58.5 61.5 61.5 56.5" stroke="#3B097D" stroke-width="5.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-heading font-extrabold text-lg sm:text-xl text-[#3B097D] tracking-tight truncate">
+              KAKA Digital
+            </span>
+            <span class="hidden md:inline-block text-[11px] font-heading font-semibold px-2.5 py-0.5 rounded-full bg-[#E9DDFB] text-[#440B8D]">
+              Official Store
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-heading font-medium text-[#6336A3] truncate">
+            เว็บแอปและเทมเพลตดิจิทัล
+          </p>
+        </div>
+      </a>
+
+      <!-- Right Actions: Waitlist Counter Badge & Category Quick-Jump Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-my-waitlist"
+          type="button"
+          onclick="openWaitlistSummaryModal()"
+          class="hidden items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold text-[#3B097D] bg-[#FFF2E2] hover:bg-[#FFE4C4] border border-[#FF9419]/50 transition-colors min-h-[44px]"
+          title="รายการที่ลงทะเบียนแจ้งเตือนไว้"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#FF9419] animate-ping"></span>
+          <svg class="w-4 h-4 text-[#FF9419] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+          </svg>
+          <span id="waitlist-count-badge">0</span>
+        </button>
+
+        <div class="relative">
+          <button
+            id="btn-category-menu"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            onclick="toggleHeaderMenu()"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#E9DDFB] hover:bg-[#DEC9FA] text-[#3B097D] font-heading font-semibold text-xs sm:text-sm border border-[#D4BDF8] transition-colors min-h-[44px]"
+          >
+            <svg class="w-4 h-4 text-[#440B8D]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"></path>
+            </svg>
+            <span>หมวดหมู่</span>
+          </button>
+
+          <!-- Dropdown Category Menu -->
+          <div
+            id="header-category-dropdown"
+            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white shadow-xl border border-[#DCCBFA] py-2 z-50 animate-modal"
+          >
+            <div class="px-4 py-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-[#7E52BE]">
+              เลือกหมวดหมู่สินค้า
+            </div>
+            <button type="button" onclick="selectCategoryFromMenu('all')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-[#24064C] hover:bg-[#F4EEFD] hover:text-[#440B8D] flex items-center justify-between">
+              <span>ทั้งหมด (6 รายการ)</span>
+              <span class="text-xs font-bold text-[#FF9419]">→</span>
+            </button>
+            <button type="button" onclick="selectCategoryFromMenu('webapp')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-[#24064C] hover:bg-[#F4EEFD] hover:text-[#440B8D] flex items-center justify-between">
+              <span>เว็บแอป & เครื่องมือ</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[#E9DDFB] text-[#440B8D] font-semibold">3</span>
+            </button>
+            <button type="button" onclick="selectCategoryFromMenu('prompts')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-[#24064C] hover:bg-[#F4EEFD] hover:text-[#440B8D] flex items-center justify-between">
+              <span>ชุดคำสั่ง AI (Prompts)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[#E9DDFB] text-[#440B8D] font-semibold">1</span>
+            </button>
+            <button type="button" onclick="selectCategoryFromMenu('templates')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-[#24064C] hover:bg-[#F4EEFD] hover:text-[#440B8D] flex items-center justify-between">
+              <span>เทมเพลต & คู่มือ</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[#E9DDFB] text-[#440B8D] font-semibold">2</span>
+            </button>
+            <div class="border-t border-[#EFE6FD] my-1"></div>
+            <a href="#footer-newsletter" onclick="closeHeaderMenu()" class="block px-4 py-2.5 text-sm font-heading font-semibold text-[#FF9419] hover:bg-[#FFF7ED]">
+              รับสิทธิ์ราคาเปิดตัวรอบแรก ✨
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-[#E9DDFB] border-b border-[#D7C2FA]">
+      <!-- Curved Deep Royal Purple Right Backdrop -->
+      <div class="hidden lg:block absolute inset-y-0 right-0 w-[44%] bg-[#440B8D] rounded-l-[140px] pointer-events-none"></div>
+      <div class="lg:hidden absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#440B8D]/12 to-transparent pointer-events-none"></div>
+
+      <!-- Decorative Orange Arc Accents -->
+      <svg class="absolute -bottom-16 -left-16 w-48 h-48 sm:w-64 sm:h-64 pointer-events-none opacity-95" viewBox="0 0 200 200" fill="none">
+        <circle cx="80" cy="120" r="88" stroke="#FF9419" stroke-width="6"/>
+      </svg>
+      <svg class="hidden sm:block absolute -top-16 -right-12 w-56 h-56 pointer-events-none opacity-95" viewBox="0 0 200 200" fill="none">
+        <circle cx="130" cy="60" r="85" stroke="#FF9419" stroke-width="6"/>
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#D4BDF8] shadow-2xs mb-5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FF9419]"></span>
+              <span class="font-heading font-semibold text-xs sm:text-sm text-[#3B097D]">
+                KAKA Digital • ออกแบบมาเพื่อใช้งานบนมือถือเป็นหลัก
+              </span>
+            </div>
+
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-[#3B097D] leading-[1.22] tracking-tight mb-3">
+              KAKA Digital
+              <span class="block text-xl sm:text-3xl lg:text-[32px] font-bold text-[#440B8D] mt-1">
+                เว็บแอปและเทมเพลตดิจิทัล
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#3D1B6E] leading-relaxed mb-7 max-w-xl mx-auto lg:mx-0">
+              เปลี่ยนเรื่องยุ่งยากในชีวิตและการทำงานให้กลายเป็นเรื่องง่าย ด้วยเว็บแอปคำนวณธุรกิจ 
+              วางแผนการเงิน ชุดคำสั่ง AI และเช็กลิสต์สำเร็จรูป ภาษาไทยเข้าใจง่าย 
+              เปิดใช้งานผ่านมือถือได้ทันทีโดยไม่ต้องลงโปรแกรม
+            </p>
+
+            <!-- Touch-Friendly CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <a
+                href="#catalog-section"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#FF9419] hover:bg-[#F08205] active:scale-[0.99] text-[#24064C] font-heading font-bold text-base shadow-md shadow-[#FF9419]/25 transition-all min-h-[52px]"
+              >
+                <span>ดูสินค้าดิจิทัลทั้งหมด</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                onclick="openNotifyModal('รับแจ้งเตือนเปิดตัวทุกสินค้าใหม่ (Early Bird)')"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#3B097D] hover:bg-[#4E109E] active:scale-[0.99] text-white font-heading font-semibold text-base shadow-sm transition-all min-h-[52px]"
+              >
+                <svg class="w-5 h-5 text-[#FF9419]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                </svg>
+                <span>รับสิทธิ์ราคาเปิดตัว</span>
+              </button>
+            </div>
+
+            <!-- Quick Trust Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 mt-7 text-xs sm:text-sm font-heading font-medium text-[#3B097D]">
+              <span class="px-3 py-1.5 rounded-xl bg-white/75 border border-[#D4BDF8]">✓ ใช้ง่ายบนมือถือ 100%</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/75 border border-[#D4BDF8]">✓ บริบทภาษาไทยเข้าใจทันที</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/75 border border-[#D4BDF8]">✓ จ่ายครั้งเดียว ไม่มีรายเดือน</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Custom SVG 3D-Style Smartphone + Checklist + Mascot Illustration -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[330px] sm:max-w-[370px] animate-float">
+              <div class="lg:hidden absolute inset-4 rounded-3xl bg-[#440B8D] -rotate-2 shadow-xl"></div>
+
+              <svg class="relative z-10 w-full h-auto drop-shadow-2xl" viewBox="0 0 380 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบสมาร์ทโฟนและเช็กลิสต์ KAKA Digital">
+                <!-- Floating Checklist Card Behind Right -->
+                <g transform="translate(205, 58) rotate(6)">
+                  <rect x="0" y="0" width="142" height="186" rx="22" fill="#FFFFFF" stroke="#E9DDFB" stroke-width="3"/>
+                  <path d="M114 0H120C132.15 0 142 9.85 142 22V28H122C117.58 28 114 24.42 114 20V0Z" fill="#FF9419"/>
+                  <rect x="20" y="34" width="26" height="26" rx="7" fill="#FF9419"/>
+                  <path d="M27 47L31.5 51.5L39.5 42.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="56" y="38" width="62" height="7" rx="3.5" fill="#6D28D9"/>
+                  <rect x="56" y="50" width="44" height="6" rx="3" fill="#C4B5FD"/>
+                  <rect x="20" y="78" width="26" height="26" rx="7" fill="#FF9419"/>
+                  <path d="M27 91L31.5 95.5L39.5 86.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="56" y="82" width="66" height="7" rx="3.5" fill="#6D28D9"/>
+                  <rect x="56" y="94" width="48" height="6" rx="3" fill="#C4B5FD"/>
+                  <rect x="20" y="122" width="26" height="26" rx="7" fill="#FF9419"/>
+                  <path d="M27 135L31.5 139.5L39.5 130.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="56" y="126" width="58" height="7" rx="3.5" fill="#6D28D9"/>
+                  <rect x="56" y="138" width="40" height="6" rx="3" fill="#C4B5FD"/>
+                </g>
+
+                <!-- Smartphone Frame Foreground Left -->
+                <g transform="translate(52, 18) rotate(-4)">
+                  <rect x="0" y="0" width="168" height="272" rx="30" fill="#24064C" stroke="#8B5CF6" stroke-width="3"/>
+                  <rect x="8" y="8" width="152" height="256" rx="23" fill="#3B097D"/>
+                  <rect x="58" y="16" width="52" height="11" rx="5.5" fill="#180336"/>
+
+                  <path d="M24 52C24 44.27 30.27 38 38 38H106C113.73 38 120 44.27 120 52V74C120 81.73 113.73 88 106 88H44L30 97V88C26.69 88 24 85.31 24 82V52Z" fill="#E9DDFB"/>
+                  <rect x="38" y="53" width="64" height="7" rx="3.5" fill="#7C3AED"/>
+                  <rect x="38" y="66" width="44" height="7" rx="3.5" fill="#A78BFA"/>
+
+                  <path d="M48 118C48 110.27 54.27 104 62 104H130C137.73 104 144 110.27 144 118V140C144 147.73 137.73 154 130 154H138V163L124 154H62C54.27 154 48 147.73 48 140V118Z" fill="#FF9419"/>
+                  <rect x="64" y="119" width="60" height="7" rx="3.5" fill="#FFFFFF"/>
+                  <rect x="64" y="132" width="42" height="7" rx="3.5" fill="#FFE4C4"/>
+
+                  <path d="M24 184C24 176.27 30.27 170 38 170H106C113.73 170 120 176.27 120 184V206C120 213.73 113.73 220 106 220H44L30 229V220C26.69 220 24 217.31 24 214V184Z" fill="#E9DDFB"/>
+                  <rect x="38" y="185" width="58" height="7" rx="3.5" fill="#7C3AED"/>
+                  <rect x="38" y="198" width="48" height="7" rx="3.5" fill="#A78BFA"/>
+                </g>
+
+                <!-- Floating Smiling Orange Mascot Badge Top-Left -->
+                <g transform="translate(14, 16)">
+                  <circle cx="34" cy="34" r="32" fill="#3B097D" stroke="#FFFFFF" stroke-width="3"/>
+                  <path d="M34 12C20.5 12 11 20.6 11 32.2C11 43.8 20.5 52.4 34 52.4C36.9 52.4 39.7 52 42.2 51.3L50.6 55.6C51.7 56.2 53 55.1 52.6 53.9L49.9 46.5C54.4 42.8 57 37.8 57 32.2C57 20.6 47.5 12 34 12Z" fill="#FF9419"/>
+                  <rect x="23.5" y="26" width="5" height="8.5" rx="2.5" fill="#3B097D"/>
+                  <rect x="39.5" y="26" width="5" height="8.5" rx="2.5" fill="#3B097D"/>
+                  <path d="M27 37.5C28.8 40.5 31.4 41.7 34 41.7C36.6 41.7 39.2 40.5 41 37.5" stroke="#3B097D" stroke-width="3.2" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3 & 4. CATEGORY FILTER & PRODUCT GRID ==================== -->
+    <section id="catalog-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 scroll-mt-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block text-xs font-heading font-bold uppercase tracking-wider text-[#FF9419] bg-[#3B097D] px-3 py-1 rounded-full mb-2">
+            KAKA Digital Storefront
+          </span>
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#3B097D]">
+            คลังสินค้าดิจิทัลทั้งหมด
+          </h2>
+          <p class="text-sm sm:text-base text-[#52278F] mt-1">
+            กดดูรายละเอียดตัวอย่างหน้าจอ และลงทะเบียนแจ้งเตือนเพื่อรับลิงก์สั่งซื้อพร้อมราคาเปิดตัวรอบแรก
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 self-start md:self-auto px-3.5 py-1.5 rounded-xl bg-white border border-[#DCCBFA] text-xs sm:text-sm text-[#440B8D] font-heading font-semibold" id="product-count-label">
+          แสดง 6 รายการ
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Filter Pills -->
+      <div
+        id="category-filter-bar"
+        role="tablist"
+        aria-label="หมวดหมู่สินค้าดิจิทัล"
+        class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-7 -mx-4 px-4 sm:mx-0 sm:px-0"
+      >
+        <button
+          type="button"
+          data-category="all"
+          onclick="filterProducts('all')"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all min-h-[44px] bg-[#3B097D] text-white shadow-sm"
+        >
+          ทั้งหมด
+        </button>
+        <button
+          type="button"
+          data-category="webapp"
+          onclick="filterProducts('webapp')"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all min-h-[44px] bg-white text-[#3B097D] border border-[#D4BDF8] hover:bg-[#E9DDFB]/60"
+        >
+          เว็บแอป & เครื่องมือ
+        </button>
+        <button
+          type="button"
+          data-category="prompts"
+          onclick="filterProducts('prompts')"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all min-h-[44px] bg-white text-[#3B097D] border border-[#D4BDF8] hover:bg-[#E9DDFB]/60"
+        >
+          ชุดคำสั่ง AI (Prompts)
+        </button>
+        <button
+          type="button"
+          data-category="templates"
+          onclick="filterProducts('templates')"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all min-h-[44px] bg-white text-[#3B097D] border border-[#D4BDF8] hover:bg-[#E9DDFB]/60"
+        >
+          เทมเพลต & คู่มือ
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div
+        id="product-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+      >
+        <!-- Cards rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== FUTURE STOREFRONT ROADMAP BANNER ==================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+      <div class="relative overflow-hidden rounded-3xl bg-[#3B097D] text-white p-6 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+        <div class="hidden sm:block absolute -right-12 -bottom-16 w-48 h-48 rounded-full border-4 border-[#FF9419]/40 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-2.5 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-heading font-bold px-3 py-1 rounded-full bg-[#FF9419] text-[#24064C]">
+            <span>★</span>
+            <span>เตรียมเปิดระบบสั่งซื้ออัตโนมัติเร็วๆ นี้</span>
+          </span>
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-white">
+            จองคิวรับสิทธิ์ราคาพิเศษ (Early Bird) ก่อนใคร
+          </h3>
+          <p class="text-sm sm:text-base text-[#E9DDFB] leading-relaxed">
+            ขณะนี้ KAKA Digital กำลังเชื่อมต่อช่องทางชำระเงินออนไลน์ (รองรับ PromptPay QR และบัตรเครดิตผ่าน Gumroad / Promsale) 
+            กดปุ่ม <strong class="font-semibold text-[#FF9419]">"แจ้งเตือนเมื่อเปิดขาย"</strong> เพื่อรับลิงก์ดาวน์โหลดและส่วนลดรอบแรกทันทีที่เปิดระบบ
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="openNotifyModal('แจ้งเตือนเมื่อเปิดระบบชำระเงินเต็มรูปแบบ')"
+          class="relative z-10 w-full md:w-auto shrink-0 px-6 py-4 rounded-2xl bg-[#FF9419] hover:bg-[#F08205] text-[#24064C] font-heading font-bold text-sm sm:text-base shadow-md transition-colors min-h-[50px]"
+        >
+          แจ้งเตือนฉันเมื่อเปิดขาย
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer id="footer-newsletter" class="bg-[#3B097D] text-white border-t border-[#5516A8] mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/15">
+        <!-- Studio Info & Social Links -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#4D109E] border border-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 14C27.9 14 12 28.2 12 47.5C12 66.8 27.9 81 50 81C54.8 81 59.4 80.3 63.6 79.1L77.5 86.2C79.4 87.2 81.5 85.4 80.8 83.4L76.3 71.1C83.7 64.9 88 56.7 88 47.5C88 28.2 72.1 14 50 14Z" fill="#FF9419"/>
+                <rect x="33" y="37" width="8.5" height="14.5" rx="4.25" fill="#3B097D"/>
+                <rect x="58.5" y="37" width="8.5" height="14.5" rx="4.25" fill="#3B097D"/>
+                <path d="M38.5 56.5C41.5 61.5 45.8 63.5 50 63.5C54.2 63.5 58.5 61.5 61.5 56.5" stroke="#3B097D" stroke-width="5.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">
+                KAKA Digital
+              </h3>
+              <p class="text-xs sm:text-sm font-heading text-[#E9DDFB]">
+                เว็บแอปและเทมเพลตดิจิทัล
+              </p>
+            </div>
+          </div>
+
+          <p class="text-sm text-[#E9DDFB]/90 leading-relaxed max-w-md">
+            ติดตามอัปเดตเครื่องมือดิจิทัลใหม่ๆ เทคนิคการใช้ AI ลดเวลาทำงาน และแจกเทมเพลตฟรีได้ที่ช่องทางโซเชียลมีเดียของเรา
+          </p>
+
+          <!-- Social Media Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <!-- TikTok (@kakadigital22) -->
+            <div class="inline-flex items-center rounded-xl bg-white/10 border border-white/15 overflow-hidden">
+              <a
+                href="https://www.tiktok.com/@kakadigital22"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 hover:bg-[#FF9419] text-white hover:text-[#24064C] text-sm font-heading font-semibold transition-colors min-h-[44px]"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                <span>TikTok @kakadigital22</span>
+              </a>
+              <button
+                type="button"
+                onclick="copyHandle('@kakadigital22', 'TikTok ID')"
+                title="คัดลอก @kakadigital22"
+                aria-label="คัดลอก TikTok @kakadigital22"
+                class="px-3 py-2.5 border-l border-white/15 hover:bg-white/15 text-[#E9DDFB] hover:text-white transition-colors min-h-[44px] flex items-center justify-center"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- LINE Official (@495hrgqt) -->
+            <div class="inline-flex items-center rounded-xl bg-emerald-500/20 border border-emerald-400/35 overflow-hidden">
+              <a
+                href="https://line.me/R/ti/p/@495hrgqt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 hover:bg-emerald-500 text-emerald-100 hover:text-white text-sm font-heading font-semibold transition-colors min-h-[44px]"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                </svg>
+                <span>LINE OA @495hrgqt</span>
+              </a>
+              <button
+                type="button"
+                onclick="copyHandle('@495hrgqt', 'LINE OA ID')"
+                title="คัดลอก @495hrgqt"
+                aria-label="คัดลอก LINE OA @495hrgqt"
+                class="px-3 py-2.5 border-l border-emerald-400/35 hover:bg-emerald-500/30 text-emerald-100 hover:text-white transition-colors min-h-[44px] flex items-center justify-center"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Gumroad / Future Shop -->
+            <a
+              href="#catalog-section"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#E9DDFB] border border-white/15 text-sm font-heading font-medium transition-colors min-h-[44px]"
+            >
+              <svg class="w-4 h-4 text-[#FF9419]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+              <span>Gumroad / Promsale (เร็วๆ นี้)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Newsletter Form (Netlify Forms Ready) -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl bg-[#4B1199] border border-white/15 p-5 sm:p-6">
+            <h4 class="font-heading font-bold text-base sm:text-lg text-white mb-1.5">
+              รับข่าวสารอัปเดตสินค้าใหม่และโปรโมชันก่อนใคร
+            </h4>
+            <p class="text-sm text-[#E9DDFB]/85 mb-4">
+              กรอกอีเมลหรือ LINE ID ของคุณ เพื่อรับแจ้งเตือนเมื่อมีเว็บแอปหรือเทมเพลตใหม่เปิดตัว
+            </p>
+            <form
+              id="footer-newsletter-form"
+              name="kaka-newsletter"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              onsubmit="handleFooterNewsletter(event)"
+              class="flex flex-col sm:flex-row gap-2.5"
+            >
+              <input type="hidden" name="form-name" value="kaka-newsletter" />
+              <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+              <label for="newsletter-contact" class="sr-only">อีเมล หรือ LINE ID</label>
+              <input
+                id="newsletter-contact"
+                name="contact"
+                type="text"
+                required
+                placeholder="กรอกอีเมล หรือ LINE ID เช่น @somchai"
+                class="flex-1 px-4 py-3 rounded-xl bg-white border border-transparent text-[#24064C] placeholder-[#8C6BB8] text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#FF9419] min-h-[48px]"
+              />
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-[#FF9419] hover:bg-[#F08205] text-[#24064C] font-heading font-bold text-sm sm:text-base transition-colors shrink-0 min-h-[48px]"
+              >
+                สมัครรับข่าวสาร
+              </button>
+            </form>
+            <p id="newsletter-feedback" class="hidden text-sm font-semibold text-[#FF9419] mt-3"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#E9DDFB]/75">
+        <p>© 2026 KAKA Digital. สงวนลิขสิทธิ์.</p>
+        <p>Hosted on Netlify • รองรับการเชื่อมต่อ Gumroad & Promsale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. PRODUCT DETAIL MODAL ==================== -->
+  <div
+    id="product-detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#1D053D]/70 backdrop-blur-xs p-0 sm:p-6 flex items-end sm:items-center justify-center"
+    onclick="handleBackdropClick(event, 'product-detail-modal')"
+  >
+    <div class="relative w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#DCCBFA] overflow-hidden animate-modal max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-[#EFE6FD] flex items-center justify-between gap-3 bg-white sticky top-0 z-10">
+        <div class="flex items-center gap-2">
+          <span id="modal-category-badge" class="text-xs font-heading font-semibold px-2.5 py-1 rounded-lg bg-[#E9DDFB] text-[#3B097D]">
+            หมวดหมู่
+          </span>
+          <span id="modal-status-badge" class="text-xs font-heading font-bold px-2.5 py-1 rounded-lg bg-[#FFF2E2] text-[#B85D00] border border-[#FF9419]/40">
+            สถานะ
+          </span>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('product-detail-modal')"
+          aria-label="ปิดหน้าต่าง"
+          class="w-10 h-10 rounded-xl bg-[#F4EEFD] hover:bg-[#E9DDFB] text-[#3B097D] flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-6">
+        <div>
+          <h3 id="modal-product-title" class="font-heading font-bold text-xl sm:text-2xl text-[#3B097D] leading-snug">
+            ชื่อสินค้า
+          </h3>
+          <p id="modal-product-subtitle" class="text-sm sm:text-base text-[#52278F] mt-1.5 leading-relaxed">
+            คำอธิบายสินค้า
+          </p>
+        </div>
+
+        <!-- Screen Preview Mockup Area -->
+        <div class="rounded-2xl border border-[#DCCBFA] bg-[#F4EEFD] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-heading font-bold text-[#440B8D] uppercase tracking-wider">
+              ตัวอย่างหน้าจอการใช้งาน (Screen Preview)
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FF9419]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C4B5FD]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C4B5FD]"></span>
+            </div>
+          </div>
+          <div id="modal-screen-preview" class="rounded-xl overflow-hidden border border-[#DCCBFA] bg-white shadow-2xs"></div>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-base text-[#3B097D] mb-3">
+            จุดเด่นและความสามารถหลัก
+          </h4>
+          <ul id="modal-highlights-list" class="space-y-2.5 text-sm sm:text-base text-[#2D0A5C]"></ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#F4EEFD] border border-[#E2D4FA]">
+            <p class="text-xs font-heading font-bold text-[#6B21A8] mb-1">เหมาะสำหรับ</p>
+            <p id="modal-target-audience" class="text-sm text-[#24064C] font-medium">กลุ่มเป้าหมาย</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F4EEFD] border border-[#E2D4FA]">
+            <p class="text-xs font-heading font-bold text-[#6B21A8] mb-1">รูปแบบไฟล์ที่ได้รับ</p>
+            <p id="modal-deliverable" class="text-sm text-[#24064C] font-medium">รูปแบบไฟล์</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Sticky Footer Actions -->
+      <div class="p-4 sm:px-7 sm:py-5 border-t border-[#E5D7FB] bg-[#F4EEFD] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-heading font-medium text-[#6B21A8]">ราคาประมาณการ</p>
+          <p id="modal-product-price" class="font-heading font-extrabold text-lg text-[#3B097D]">
+            เร็วๆ นี้
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <button
+            id="modal-notify-btn"
+            type="button"
+            class="px-5 py-3 rounded-xl bg-[#FF9419] hover:bg-[#F08205] text-[#24064C] font-heading font-bold text-sm transition-colors min-h-[46px] flex items-center justify-center gap-2 shadow-xs"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span>แจ้งเตือนเมื่อเปิดขาย</span>
+          </button>
+
+          <a
+            id="modal-checkout-link"
+            href="#checkout-coming-soon"
+            data-checkout-url=""
+            onclick="handleFutureCheckoutClick(event)"
+            class="px-4 py-3 rounded-xl bg-[#3B097D] hover:bg-[#4E109E] text-white font-heading font-semibold text-sm transition-colors min-h-[46px] flex items-center justify-center gap-1.5"
+            title="ลิงก์สำหรับเชื่อมต่อ Gumroad หรือ Promsale ในอนาคต"
+          >
+            <span>สั่งซื้อออนไลน์ (เร็วๆ นี้)</span>
+            <svg class="w-4 h-4 text-[#FF9419]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4B. NOTIFY ME / WAITLIST POPUP MODAL (NETLIFY FORMS READY) ==================== -->
+  <div
+    id="notify-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="notify-modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#1D053D]/70 backdrop-blur-xs p-4 flex items-center justify-center"
+    onclick="handleBackdropClick(event, 'notify-modal')"
+  >
+    <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#DCCBFA] p-6 sm:p-7 animate-modal">
+      <button
+        type="button"
+        onclick="closeModal('notify-modal')"
+        aria-label="ปิดหน้าต่าง"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#F4EEFD] hover:bg-[#E9DDFB] text-[#3B097D] flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- KAKA Mascot Icon -->
+      <div class="w-14 h-14 rounded-2xl bg-[#3B097D] flex items-center justify-center mb-4 shadow-sm">
+        <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 14C27.9 14 12 28.2 12 47.5C12 66.8 27.9 81 50 81C54.8 81 59.4 80.3 63.6 79.1L77.5 86.2C79.4 87.2 81.5 85.4 80.8 83.4L76.3 71.1C83.7 64.9 88 56.7 88 47.5C88 28.2 72.1 14 50 14Z" fill="#FF9419"/>
+          <rect x="33" y="37" width="8.5" height="14.5" rx="4.25" fill="#3B097D"/>
+          <rect x="58.5" y="37" width="8.5" height="14.5" rx="4.25" fill="#3B097D"/>
+          <path d="M38.5 56.5C41.5 61.5 45.8 63.5 50 63.5C54.2 63.5 58.5 61.5 61.5 56.5" stroke="#3B097D" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h3 id="notify-modal-title" class="font-heading font-bold text-xl text-[#3B097D]">
+        รับแจ้งเตือนเมื่อเปิดขาย
+      </h3>
+      <p class="text-sm text-[#52278F] mt-1">
+        เราจะส่งลิงก์สั่งซื้อพร้อมโค้ดส่วนลดพิเศษรอบเปิดตัว (Early Bird) ให้คุณทันทีที่เปิดระบบ
+      </p>
+
+      <!-- Selected Product Tag -->
+      <div class="mt-4 p-3.5 rounded-2xl bg-[#F4EEFD] border border-[#DCCBFA]">
+        <p class="text-xs font-heading font-semibold text-[#6B21A8]">รายการที่สนใจ:</p>
+        <p id="notify-product-name" class="font-heading font-bold text-sm text-[#3B097D] mt-0.5">
+          ชื่อสินค้า
+        </p>
+      </div>
+
+      <!-- Waitlist Form (เชื่อมต่อ Netlify Forms อัตโนมัติเมื่อขึ้น Netlify) -->
+      <form
+        id="notify-form"
+        name="kaka-waitlist"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        onsubmit="submitWaitlistForm(event)"
+        class="mt-4 space-y-4"
+      >
+        <input type="hidden" name="form-name" value="kaka-waitlist" />
+        <input type="hidden" id="notify-product-hidden" name="product" value="" />
+        <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+        <div>
+          <label for="notify-contact-input" class="block text-sm font-heading font-semibold text-[#3B097D] mb-1.5">
+            อีเมล หรือ ไอดีไลน์ (LINE ID) <span class="text-[#FF9419]">*</span>
+          </label>
+          <input
+            id="notify-contact-input"
+            name="contact"
+            type="text"
+            required
+            placeholder="เช่น name@email.com หรือ @lineid"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-[#C9B2F6] text-[#24064C] placeholder-[#9476C2] text-base focus:outline-none focus:ring-2 focus:ring-[#3B097D] focus:border-transparent min-h-[48px]"
+          />
+          <p id="notify-error-msg" class="hidden text-xs text-red-600 mt-1.5"></p>
+        </div>
+
+        <button
+          id="notify-submit-btn"
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-2xl bg-[#FF9419] hover:bg-[#F08205] active:scale-[0.99] text-[#24064C] font-heading font-bold text-base shadow-sm transition-all min-h-[50px]"
+        >
+          ยืนยันรับแจ้งเตือน
+        </button>
+      </form>
+
+      <!-- Direct Add LINE OA / Follow TikTok Quick-Action Bar -->
+      <div class="mt-5 pt-4 border-t border-[#EFE6FD]">
+        <p class="text-xs font-heading font-semibold text-[#6B21A8] text-center mb-2.5">
+          หรือแอดไลน์ / กดติดตามรับอัปเดตได้ทันที
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <a
+            href="https://line.me/R/ti/p/@495hrgqt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-semibold text-xs transition-colors min-h-[44px]"
+          >
+            <span>แอด LINE @495hrgqt</span>
+          </a>
+          <a
+            href="https://www.tiktok.com/@kakadigital22"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#3B097D] hover:bg-[#4E109E] text-white font-heading font-semibold text-xs transition-colors min-h-[44px]"
+          >
+            <span>TikTok @kakadigital22</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SAVED WAITLIST SUMMARY MODAL ==================== -->
+  <div
+    id="waitlist-summary-modal"
+    role="dialog"
+    aria-modal="true"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#1D053D]/70 backdrop-blur-xs p-4 flex items-center justify-center"
+    onclick="handleBackdropClick(event, 'waitlist-summary-modal')"
+  >
+    <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#DCCBFA] p-6 animate-modal">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-heading font-bold text-lg text-[#3B097D]">
+          รายการที่คุณลงทะเบียนแจ้งเตือนไว้
+        </h3>
+        <button
+          type="button"
+          onclick="closeModal('waitlist-summary-modal')"
+          class="w-9 h-9 rounded-xl bg-[#F4EEFD] hover:bg-[#E9DDFB] text-[#3B097D] flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="waitlist-items-container" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+      <button
+        type="button"
+        onclick="closeModal('waitlist-summary-modal')"
+        class="mt-5 w-full py-3 rounded-xl bg-[#3B097D] text-white font-heading font-semibold text-sm min-h-[44px]"
+      >
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast-banner"
+    role="status"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div class="bg-[#3B097D] text-white px-4 py-3.5 rounded-2xl shadow-xl border border-[#FF9419]/60 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-[#FF9419] text-[#24064C] flex items-center justify-center shrink-0 font-bold">
+        ✓
+      </div>
+      <p id="toast-message" class="text-sm font-medium leading-snug">
+        บันทึกข้อมูลเรียบร้อยแล้ว
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * Digital Products Catalog Data (KAKA Digital)
+     * Structured with future checkout URLs (Gumroad / Promsale ready)
+     */
+    const PRODUCTS = [
+      {
+        id: 'changpro-ai',
+        title: 'ChangPro AI — ระบบผู้ช่วยงานช่างและอู่ซ่อมเครื่องจักร',
+        shortDescription: 'สร้างใบเสนอราคาหลายรายการ แคปชั่นโพสต์ขายงานซ่อม และสคริปต์ตอบแชตลูกค้าช่างได้ในไม่กี่วินาที',
+        category: 'webapp',
+        categoryLabel: 'เว็บแอป & เครื่องมือ',
+        status: 'เปิดจองสิทธิ์',
+        statusType: 'preorder',
+        price: 'เร็วๆ นี้ (ราคาเปิดตัวพิเศษ)',
+        checkoutUrl: '',
+        targetAudience: 'เจ้าของอู่ซ่อมเครื่องจักร ช่างรับเหมา และร้านอะไหล่',
+        deliverable: 'Web App ใช้งานผ่านเบราว์เซอร์มือถือและคอมพิวเตอร์',
+        highlights: [
+          'ออกใบเสนอราคาซ่อมบำรุงหลายรายการอัตโนมัติ คำนวณยอดรวมและ VAT แม่นยำ',
+          'สร้างโพสต์เทคนิคความรู้และรีวิวหน้างานสำหรับลง TikTok / Facebook ในคลิกเดียว',
+          'สคริปต์ปิดการขายและตอบคำถามลูกค้าแบบมืออาชีพ ลดเวลาพิมพ์แชตซ้ำๆ',
+          'ออกแบบปุ่มใหญ่ ใช้งานง่ายแม้อยู่หน้างานซ่อมบำรุง'
+        ],
+        coverTheme: 'from-[#3B097D] via-[#4C109D] to-[#270554]',
+        coverTag: 'AI FOR MECHANICS',
+        coverMetric: 'ลดเวลาทำเอกสารงานซ่อม 80%',
+        coverIconType: 'wrench',
+        previewHTML: `
+          <div class="p-4 space-y-3 bg-[#3B097D] text-white text-xs sm:text-sm">
+            <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+              <span class="font-heading font-bold text-[#FF9419]">ChangPro AI • ใบเสนอราคาด่วน</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FF9419]/20 text-[#FF9419] text-xs font-semibold">พร้อมส่งไลน์</span>
+            </div>
+            <div class="space-y-1.5 text-[#E9DDFB] text-xs">
+              <div class="flex justify-between"><span>1. เปลี่ยนชุดซีลไฮดรอลิก + ค่าแรง</span><span class="text-white font-semibold">4,500 ฿</span></div>
+              <div class="flex justify-between"><span>2. ตรวจเช็กระบบปั๊มและเปลี่ยนถ่ายน้ำมัน</span><span class="text-white font-semibold">2,800 ฿</span></div>
+            </div>
+            <div class="pt-2 border-t border-white/15 flex justify-between items-center">
+              <span class="text-[#E9DDFB]/80 text-xs">ยอดสุทธิพร้อมส่งลูกค้า</span>
+              <span class="font-heading font-extrabold text-base text-[#FF9419]">7,300.00 ฿</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'happy-small-business',
+        title: 'ธุรกิจเล็กที่มีความสุข (Interactive Workbook & Web App)',
+        shortDescription: 'สมุดวางแผนธุรกิจขนาดเล็ก 5 บทแบบโต้ตอบได้ คำนวณกำไร-ต้นทุนอัตโนมัติ พร้อมส่งออกเป็นไฟล์ PDF ขนาด A4',
+        category: 'webapp',
+        categoryLabel: 'เว็บแอป & เครื่องมือ',
+        status: 'เร็วๆ นี้ (Coming Soon)',
+        statusType: 'coming-soon',
+        price: 'เร็วๆ นี้',
+        checkoutUrl: '',
+        targetAudience: 'เจ้าของร้านค้าออนไลน์ ฟรีแลนซ์ และผู้เริ่มต้นทำธุรกิจเล็ก',
+        deliverable: 'Interactive Web Workbook + Export A4 PDF',
+        highlights: [
+          'โครงสร้างวางแผนธุรกิจ 5 บทที่เข้าใจง่าย ไม่ใช้ศัพท์การเงินซับซ้อน',
+          'ตารางคำนวณต้นทุน ราคาขาย และจุดคุ้มทุนอัตโนมัติในหน้าเดียว',
+          'บันทึกข้อมูลลงเครื่องอัตโนมัติ และกดสั่งพิมพ์เป็นเอกสาร A4 สวยงามได้ทันที',
+          'ช่วยให้เห็นภาพรวมกระแสเงินสดและเป้าหมายกำไรรายเดือนชัดเจน'
+        ],
+        coverTheme: 'from-[#440B8D] via-[#5B18B5] to-[#3B097D]',
+        coverTag: 'BUSINESS PLANNER',
+        coverMetric: '5 บทวางแผน + พิมพ์ A4',
+        coverIconType: 'chart',
+        previewHTML: `
+          <div class="p-4 space-y-3 bg-white text-[#24064C] text-xs sm:text-sm">
+            <div class="flex items-center justify-between border-b border-[#EFE6FD] pb-2">
+              <span class="font-heading font-bold text-[#3B097D]">บทที่ 3: โครงสร้างต้นทุนและกำไร</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#E9DDFB] text-[#440B8D] text-xs font-semibold">A4 Ready</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-[#F4EEFD] border border-[#E2D4FA]">
+                <p class="text-[11px] text-[#6B21A8]">เป้ายอดขาย</p>
+                <p class="font-heading font-bold text-[#3B097D]">85,000 ฿</p>
+              </div>
+              <div class="p-2 rounded-xl bg-[#FFF7ED] border border-[#FF9419]/30">
+                <p class="text-[11px] text-[#B85D00]">ต้นทุนรวม</p>
+                <p class="font-heading font-bold text-[#D96B00]">42,500 ฿</p>
+              </div>
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                <p class="text-[11px] text-emerald-700">กำไรสุทธิ</p>
+                <p class="font-heading font-bold text-emerald-700">42,500 ฿</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'freelance-retirement-pwa',
+        title: 'ชุดวางแผนเกษียณฟรีแลนซ์ (PWA Calculator & คู่มือ 12 นาที)',
+        shortDescription: 'โปรแกรมคำนวณเงินเกษียณถึงอายุ 60 ปี จัดสรรเงิน 3 ตะกร้าอัตโนมัติ พร้อมคำนวณเงินเฟ้อและผลตอบแทนตามความเสี่ยง',
+        category: 'webapp',
+        categoryLabel: 'เว็บแอป & เครื่องมือ',
+        status: 'เปิดจองสิทธิ์',
+        statusType: 'preorder',
+        price: 'เริ่มต้น 490 ฿',
+        checkoutUrl: '',
+        targetAudience: 'ฟรีแลนซ์ อาชีพอิสระ และคนทำงานที่ไม่มีกองทุนสำรองเลี้ยงชีพ',
+        deliverable: 'PWA Web App (ติดตั้งลงหน้าจอมือถือได้) + คู่มืออ่านจบใน 12 นาที',
+        highlights: [
+          'คำนวณเงินก้อนที่ต้องมี ณ อายุ 60 ปี โดยรวมอัตราเงินเฟ้อจริงให้แล้ว',
+          'แบ่งสัดส่วนเงินออมเป็น 3 ตะกร้า (สภาพคล่อง / ความมั่นคง / เติบโต) อัตโนมัติ',
+          'ปรับระดับความเสี่ยงได้ตามสไตล์ของคุณ เห็นยอดออมต่อเดือนที่ต้องทำทันที',
+          'มาพร้อมคู่มือ 3 ตะกร้าฉบับอ่านจบใน 12 นาที และใช้งาน Offline บนมือถือได้'
+        ],
+        coverTheme: 'from-[#2E0663] via-[#440B8D] to-[#5816B0]',
+        coverTag: 'FINANCE PWA',
+        coverMetric: 'จัดพอร์ต 3 ตะกร้าอัตโนมัติ',
+        coverIconType: 'wallet',
+        previewHTML: `
+          <div class="p-4 space-y-3 bg-[#F4EEFD] text-[#24064C] text-xs sm:text-sm">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-[#3B097D]">เป้าหมายเกษียณอายุ 60 ปี</span>
+              <span class="text-xs font-bold text-[#FF9419] bg-[#3B097D] px-2 py-0.5 rounded-full">เงินเฟ้อ 3%/ปี</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-white overflow-hidden flex p-0.5 border border-[#D4BDF8]">
+              <div class="bg-[#FF9419] w-1/5 rounded-l-full" title="ตะกร้าสภาพคล่อง"></div>
+              <div class="bg-[#7C3AED] w-2/5" title="ตะกร้ามั่นคง"></div>
+              <div class="bg-[#3B097D] w-2/5 rounded-r-full" title="ตะกร้าเติบโต"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-medium text-[#440B8D]">
+              <span>● สภาพคล่อง 20%</span>
+              <span>● มั่นคง 40%</span>
+              <span>● เติบโต 40%</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'thai-wedding-budget',
+        title: 'ชุดวางแผนงบงานแต่งฉบับคนไทย งบไม่บานปลาย',
+        shortDescription: 'เทมเพลตคำนวณงบจัดงานแต่งอัตโนมัติ เช็กลิสต์เตรียมงาน 90 รายการ และคู่มืออ่านจบใน 10 นาที ครบทั้งพิธีเช้าและฉลองเย็น',
+        category: 'templates',
+        categoryLabel: 'เทมเพลต & คู่มือ',
+        status: 'เร็วๆ นี้ (Coming Soon)',
+        statusType: 'coming-soon',
+        price: 'เร็วๆ นี้',
+        checkoutUrl: '',
+        targetAudience: 'ว่าที่เจ้าบ่าว-เจ้าสาว ที่ต้องการคุมงบจัดงานแต่งด้วยตัวเอง',
+        deliverable: 'Google Sheets / Excel Template + Checklist 90 ข้อ + คู่มือ PDF',
+        highlights: [
+          'ตารางเทียบงบประมาณตั้งต้นกับค่าใช้จ่ายจริง แจ้งเตือนทันทีเมื่อหมวดไหนเริ่มเกินงบ',
+          'เช็กลิสต์เตรียมงาน 90 รายการ เรียงตามไทม์ไลน์ตั้งแต่ 12 เดือนก่อนวันงาน',
+          'ครอบคลุมรายละเอียดแบบไทย ทั้งค่าสินสอด ขันหมาก พิธีสงฆ์ โต๊ะจีน และของชำร่วย',
+          'คู่มือสรุปจุดที่มักทำให้งบบานปลาย อ่านจบใน 10 นาที ใช้งานได้ทั้งคู่รัก'
+        ],
+        coverTheme: 'from-[#4E109E] via-[#3B097D] to-[#2B065C]',
+        coverTag: 'WEDDING PLANNER',
+        coverMetric: '90 เช็กลิสต์ + คุมงบอัตโนมัติ',
+        coverIconType: 'checklist',
+        previewHTML: `
+          <div class="p-4 space-y-2.5 bg-white text-[#24064C] text-xs sm:text-sm">
+            <div class="flex justify-between items-center border-b border-[#EFE6FD] pb-2">
+              <span class="font-heading font-bold text-[#3B097D]">สรุปงบประมาณงานแต่ง</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">อยู่ในงบ 94%</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between"><span>✓ สถานที่ + อาหารจัดเลี้ยง</span><span class="font-semibold text-[#3B097D]">145,000 ฿</span></div>
+              <div class="flex justify-between"><span>✓ ชุดบ่าวสาว + ช่างภาพวันงาน</span><span class="font-semibold text-[#3B097D]">48,000 ฿</span></div>
+              <div class="flex justify-between text-[#6B21A8]"><span>○ ของชำร่วยและการ์ดเชิญ</span><span>12,000 ฿</span></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '14-day-sleep-reset',
+        title: 'ชุดฟื้นฟูนอนหลับ 14 วัน (14-Day Sleep Reset Kit)',
+        shortDescription: 'สมุดบันทึกปรับสมดุลการนอน 14 วัน เช็กลิสต์ก่อนเข้านอน ตารางลดคาเฟอีน และไฟล์เสียงผ่อนคลาย เพื่อการหลับลึกตื่นสดชื่น',
+        category: 'templates',
+        categoryLabel: 'เทมเพลต & คู่มือ',
+        status: 'เร็วๆ นี้ (Coming Soon)',
+        statusType: 'coming-soon',
+        price: 'เร็วๆ นี้',
+        checkoutUrl: '',
+        targetAudience: 'คนทำงานออฟฟิศ คนนอนดึก หลับยาก หรือตื่นมาแล้วไม่สดชื่น',
+        deliverable: 'Printable & Digital PDF Journal + Daily Tracker + Audio Guide',
+        highlights: [
+          'โปรแกรมปรับนาฬิกาชีวิตทีละขั้นภายใน 14 วัน โดยไม่ต้องพึ่งยา',
+          'เช็กลิสต์กิจวัตรก่อนเข้านอน 60 นาที ลดการกระตุ้นสมองจากหน้าจอมือถือ',
+          'ตารางติดตามเวลาดื่มกาแฟ/คาเฟอีน และประเมินคุณภาพการตื่นนอนทุกเช้า',
+          'แถมไฟล์เสียงผ่อนคลายก่อนนอน พร้อมไฟล์สมุดจดสำหรับ iPad และพิมพ์ A4'
+        ],
+        coverTheme: 'from-[#3B097D] via-[#460D92] to-[#24064C]',
+        coverTag: 'WELLNESS JOURNAL',
+        coverMetric: 'โปรแกรม 14 วันฟื้นฟูการหลับ',
+        coverIconType: 'moon',
+        previewHTML: `
+          <div class="p-4 space-y-2.5 bg-[#3B097D] text-white text-xs sm:text-sm">
+            <div class="flex justify-between items-center border-b border-white/15 pb-2">
+              <span class="font-heading font-bold text-[#FF9419]">Day 07 • Sleep Reset Tracker</span>
+              <span class="text-xs text-[#E9DDFB]">เป้าหมาย: หลับก่อน 23:00</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/10">☕ งดคาเฟอีนหลัง 14:00 <span class="text-[#FF9419] font-bold float-right">✓</span></div>
+              <div class="p-2.5 rounded-xl bg-white/10">📵 ปิดจอก่อนนอน 45 นาที <span class="text-[#FF9419] font-bold float-right">✓</span></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'ai-prompts-tiktok-b2b',
+        title: 'คลังชุดคำสั่ง AI ปั้นคอนเทนต์และปิดการขาย (TikTok & B2B)',
+        shortDescription: 'รวมชุดคำสั่ง AI ภาษาไทยพร้อมใช้ สำหรับเขียนสคริปต์วิดีโอสั้น 10 วินาที แคปชั่นขายของ และสคริปต์ตอบแชตลูกค้า',
+        category: 'prompts',
+        categoryLabel: 'ชุดคำสั่ง AI (Prompts)',
+        status: 'เปิดจองสิทธิ์',
+        statusType: 'preorder',
+        price: 'เริ่มต้น 290 ฿',
+        checkoutUrl: '',
+        targetAudience: 'ครีเอเตอร์ เจ้าของแบรนด์ พ่อค้าแม่ค้าออนไลน์ และทีมขาย B2B',
+        deliverable: 'คลัง Prompt คัดลอกใช้งานได้ทันที (Notion + PDF คู่มือ)',
+        highlights: [
+          'ชุดคำสั่งสร้าง Hook เปิดคลิป TikTok 3 วินาทีแรกให้คนหยุดนิ้วดู',
+          'โครงสร้างสคริปต์วิดีโอสั้น 10-30 วินาที แบบกระชับ ตรงจุด ปิดการขายเนียน',
+          'Prompt ช่วยตอบคอมเมนต์และแชตลูกค้าที่ลังเลเรื่องราคา ให้ตัดสินใจง่ายขึ้น',
+          'ใช้งานได้กับทั้ง ChatGPT, Gemini และ Claude เพียงเติมข้อมูลสินค้าของคุณ'
+        ],
+        coverTheme: 'from-[#440B8D] via-[#3B097D] to-[#5816B0]',
+        coverTag: 'AI PROMPT VAULT',
+        coverMetric: '50+ Prompts คัดลอกใช้ทันที',
+        coverIconType: 'spark',
+        previewHTML: `
+          <div class="p-4 space-y-2.5 bg-[#F4EEFD] text-[#24064C] text-xs sm:text-sm">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-[#3B097D]">Prompt #12: สคริปต์คลิปสั้น 10 วิ</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FF9419] text-[#24064C] font-heading font-bold text-[11px]">Copy & Paste</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white border border-[#DCCBFA] font-mono text-[11px] text-[#440B8D] leading-relaxed">
+              "สวมบทบาทนักการตลาดวิดีโอสั้น เขียนสคริปต์ 10 วินาที สำหรับ [ชื่อสินค้า] โดยเปิดด้วยปัญหาที่ [กลุ่มลูกค้า] เจอบ่อยที่สุด..."
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // State management
+    let activeCategory = 'all';
+    let waitlistEntries = [];
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadWaitlistFromStorage();
+      renderProducts();
+    });
+
+    function loadWaitlistFromStorage() {
+      try {
+        const saved = localStorage.getItem('kaka_digital_waitlist');
+        if (saved) {
+          waitlistEntries = JSON.parse(saved);
+        }
+      } catch (e) {
+        waitlistEntries = [];
+      }
+      updateWaitlistBadge();
+    }
+
+    function saveWaitlistEntry(productName, contact) {
+      const entry = {
+        productName,
+        contact,
+        createdAt: new Date().toLocaleDateString('th-TH', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        })
+      };
+      waitlistEntries.unshift(entry);
+      try {
+        localStorage.setItem('kaka_digital_waitlist', JSON.stringify(waitlistEntries));
+      } catch (e) {}
+      updateWaitlistBadge();
+    }
+
+    function updateWaitlistBadge() {
+      const badgeBtn = document.getElementById('btn-my-waitlist');
+      const countSpan = document.getElementById('waitlist-count-badge');
+      if (waitlistEntries.length > 0) {
+        badgeBtn.classList.remove('hidden');
+        badgeBtn.classList.add('inline-flex');
+        countSpan.textContent = waitlistEntries.length;
+      } else {
+        badgeBtn.classList.add('hidden');
+        badgeBtn.classList.remove('inline-flex');
+      }
+    }
+
+    /**
+     * Send form submission to Netlify Forms asynchronously (works seamlessly when deployed on Netlify)
+     */
+    async function postToNetlifyForms(formElement) {
+      try {
+        const formData = new FormData(formElement);
+        const body = new URLSearchParams(formData).toString();
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body
+        });
+      } catch (err) {
+        // Fallback silently when running locally outside Netlify
+      }
+    }
+
+    function getCoverVectorIcon(type) {
+      const icons = {
+        wrench: `<path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>`,
+        chart: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l4-4 4 4 5-6"/>`,
+        wallet: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>`,
+        checklist: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>`,
+        moon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`,
+        spark: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/>`
+      };
+      return icons[type] || icons.spark;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const countLabel = document.getElementById('product-count-label');
+
+      const filtered = activeCategory === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(item => item.category === activeCategory);
+
+      countLabel.textContent = `แสดง ${filtered.length} รายการ`;
+
+      grid.innerHTML = filtered.map(product => {
+        const isPreorder = product.statusType === 'preorder';
+        const statusBadgeClass = isPreorder
+          ? 'bg-[#FFF2E2] text-[#B85D00] border-[#FF9419]/50'
+          : 'bg-[#F4EEFD] text-[#440B8D] border-[#D4BDF8]';
+
+        const isAlreadyNotified = waitlistEntries.some(e => e.productName === product.title);
+
+        return `
+          <article class="group bg-white rounded-3xl border border-[#DCCBFA] hover:border-[#8B5CF6] shadow-xs hover:shadow-lg hover:shadow-[#3B097D]/10 transition-all duration-200 flex flex-col overflow-hidden">
+            <div
+              onclick="openProductModal('${product.id}')"
+              class="cursor-pointer relative aspect-16/10 bg-gradient-to-br ${product.coverTheme} p-5 flex flex-col justify-between text-white overflow-hidden"
+            >
+              <div class="absolute -right-8 -bottom-10 w-36 h-36 rounded-full border-4 border-[#FF9419]/40 pointer-events-none"></div>
+              <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#E9DDFB 1.2px, transparent 1.2px); background-size: 16px 16px;"></div>
+
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-heading font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-[#FF9419] text-[#24064C]">
+                  ${product.coverTag}
+                </span>
+                <span class="text-xs text-[#E9DDFB] font-heading font-medium">
+                  ${product.categoryLabel}
+                </span>
+              </div>
+
+              <div class="relative z-10 mt-3 rounded-2xl bg-white/12 backdrop-blur-md border border-white/20 p-3.5 group-hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-xl bg-[#FF9419] text-[#24064C] flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        ${getCoverVectorIcon(product.coverIconType)}
+                      </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-heading font-semibold text-white truncate">
+                      ${product.coverMetric}
+                    </span>
+                  </div>
+                  <span class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center shrink-0 text-[#FF9419] font-bold">
+                    →
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-heading font-bold px-3 py-1 rounded-full border ${statusBadgeClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${isPreorder ? 'bg-[#FF9419]' : 'bg-[#6B21A8]'}"></span>
+                  ${product.status}
+                </span>
+              </div>
+
+              <h3
+                onclick="openProductModal('${product.id}')"
+                class="cursor-pointer font-heading font-bold text-base sm:text-lg text-[#3B097D] group-hover:text-[#6B21A8] transition-colors leading-snug mb-2"
+              >
+                ${product.title}
+              </h3>
+
+              <p class="text-sm text-[#52278F] leading-relaxed line-clamp-2 mb-4">
+                ${product.shortDescription}
+              </p>
+
+              <div class="mt-auto pt-3.5 border-t border-[#EFE6FD] space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs font-heading font-medium text-[#6B21A8]">ราคา</span>
+                  <span class="font-heading font-extrabold text-sm sm:text-base text-[#3B097D]">
+                    ${product.price}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2">
+                  <button
+                    type="button"
+                    onclick="openNotifyModal('${escapeQuotes(product.title)}')"
+                    class="w-full py-2.5 px-3.5 rounded-xl font-heading font-bold text-sm transition-colors min-h-[44px] flex items-center justify-center gap-1.5 ${
+                      isAlreadyNotified
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                        : 'bg-[#FF9419] hover:bg-[#F08205] text-[#24064C] shadow-2xs'
+                    }"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                    <span>${isAlreadyNotified ? 'ลงทะเบียนแจ้งเตือนแล้ว ✓' : 'แจ้งเตือนเมื่อเปิดขาย'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="openProductModal('${product.id}')"
+                    class="w-full py-2.5 px-3.5 rounded-xl bg-[#F4EEFD] hover:bg-[#E9DDFB] text-[#3B097D] border border-[#DCCBFA] font-heading font-semibold text-sm transition-colors min-h-[44px]"
+                  >
+                    ดูรายละเอียด
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterProducts(category) {
+      activeCategory = category;
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isMatch = btn.getAttribute('data-category') === category;
+        if (isMatch) {
+          btn.className = 'filter-pill shrink-0 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all min-h-[44px] bg-[#3B097D] text-white shadow-sm';
+        } else {
+          btn.className = 'filter-pill shrink-0 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all min-h-[44px] bg-white text-[#3B097D] border border-[#D4BDF8] hover:bg-[#E9DDFB]/60';
+        }
+      });
+
+      renderProducts();
+    }
+
+    function toggleHeaderMenu() {
+      const dropdown = document.getElementById('header-category-dropdown');
+      const btn = document.getElementById('btn-category-menu');
+      const isHidden = dropdown.classList.contains('hidden');
+      if (isHidden) {
+        dropdown.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeHeaderMenu();
+      }
+    }
+
+    function closeHeaderMenu() {
+      const dropdown = document.getElementById('header-category-dropdown');
+      const btn = document.getElementById('btn-category-menu');
+      dropdown.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function selectCategoryFromMenu(category) {
+      closeHeaderMenu();
+      filterProducts(category);
+      const catalog = document.getElementById('catalog-section');
+      catalog.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (event) => {
+      const dropdown = document.getElementById('header-category-dropdown');
+      const btn = document.getElementById('btn-category-menu');
+      if (!dropdown.classList.contains('hidden') && !dropdown.contains(event.target) && !btn.contains(event.target)) {
+        closeHeaderMenu();
+      }
+    });
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('modal-category-badge').textContent = product.categoryLabel;
+      const statusBadge = document.getElementById('modal-status-badge');
+      statusBadge.textContent = product.status;
+      statusBadge.className = product.statusType === 'preorder'
+        ? 'text-xs font-heading font-bold px-2.5 py-1 rounded-full bg-[#FFF2E2] text-[#B85D00] border border-[#FF9419]/40'
+        : 'text-xs font-heading font-bold px-2.5 py-1 rounded-full bg-[#F4EEFD] text-[#440B8D] border border-[#D4BDF8]';
+
+      document.getElementById('modal-product-title').textContent = product.title;
+      document.getElementById('modal-product-subtitle').textContent = product.shortDescription;
+      document.getElementById('modal-screen-preview').innerHTML = product.previewHTML;
+      document.getElementById('modal-target-audience').textContent = product.targetAudience;
+      document.getElementById('modal-deliverable').textContent = product.deliverable;
+      document.getElementById('modal-product-price').textContent = product.price;
+
+      const highlightsList = document.getElementById('modal-highlights-list');
+      highlightsList.innerHTML = product.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#FF9419]/20 text-[#B85D00] flex items-center justify-center shrink-0 mt-0.5 text-xs font-extrabold">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const notifyBtn = document.getElementById('modal-notify-btn');
+      notifyBtn.onclick = () => {
+        closeModal('product-detail-modal');
+        openNotifyModal(product.title);
+      };
+
+      const checkoutLink = document.getElementById('modal-checkout-link');
+      checkoutLink.setAttribute('data-checkout-url', product.checkoutUrl || '');
+      if (product.checkoutUrl) {
+        checkoutLink.href = product.checkoutUrl;
+        checkoutLink.target = '_blank';
+        checkoutLink.rel = 'noopener noreferrer';
+        checkoutLink.querySelector('span').textContent = 'สั่งซื้อออนไลน์ทันที';
+      } else {
+        checkoutLink.href = '#checkout-coming-soon';
+        checkoutLink.removeAttribute('target');
+        checkoutLink.querySelector('span').textContent = 'สั่งซื้อออนไลน์ (เร็วๆ นี้)';
+      }
+
+      openModal('product-detail-modal');
+    }
+
+    function handleFutureCheckoutClick(event) {
+      const link = event.currentTarget;
+      const url = link.getAttribute('data-checkout-url');
+      if (!url) {
+        event.preventDefault();
+        const productTitle = document.getElementById('modal-product-title').textContent;
+        closeModal('product-detail-modal');
+        openNotifyModal(productTitle);
+        showToast('ระบบชำระเงินกำลังเตรียมเปิดใช้งาน กรอกอีเมล/LINE เพื่อรับลิงก์สั่งซื้อรอบแรก');
+      }
+    }
+
+    function openNotifyModal(productTitle) {
+      document.getElementById('notify-product-name').textContent = productTitle;
+      document.getElementById('notify-product-hidden').value = productTitle;
+      const input = document.getElementById('notify-contact-input');
+      const errorMsg = document.getElementById('notify-error-msg');
+      errorMsg.classList.add('hidden');
+
+      if (waitlistEntries.length > 0 && !input.value) {
+        input.value = waitlistEntries[0].contact;
+      }
+
+      openModal('notify-modal');
+      setTimeout(() => input.focus(), 120);
+    }
+
+    async function submitWaitlistForm(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const input = document.getElementById('notify-contact-input');
+      const submitBtn = document.getElementById('notify-submit-btn');
+      const errorMsg = document.getElementById('notify-error-msg');
+      const productName = document.getElementById('notify-product-name').textContent;
+      const contactValue = input.value.trim();
+
+      if (contactValue.length < 3) {
+        errorMsg.textContent = 'กรุณากรอกอีเมล หรือ LINE ID ที่ถูกต้อง';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      errorMsg.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
+
+      await postToNetlifyForms(form);
+      saveWaitlistEntry(productName, contactValue);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'ยืนยันรับแจ้งเตือน';
+      renderProducts();
+      closeModal('notify-modal');
+      showToast(`บันทึกการแจ้งเตือนสำหรับ "${productName}" เรียบร้อยแล้ว!`);
+    }
+
+    function openWaitlistSummaryModal() {
+      const container = document.getElementById('waitlist-items-container');
+      if (waitlistEntries.length === 0) {
+        container.innerHTML = `<p class="text-sm text-[#6B21A8] text-center py-4">ยังไม่มีรายการที่ลงทะเบียน</p>`;
+      } else {
+        container.innerHTML = waitlistEntries.map(item => `
+          <div class="p-3 rounded-2xl bg-[#F4EEFD] border border-[#DCCBFA] text-sm">
+            <p class="font-heading font-bold text-[#3B097D]">${item.productName}</p>
+            <div class="flex items-center justify-between text-xs text-[#6B21A8] mt-1">
+              <span>ช่องทาง: <strong class="text-[#3B097D]">${item.contact}</strong></span>
+              <span>${item.createdAt}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+      openModal('waitlist-summary-modal');
+    }
+
+    async function handleFooterNewsletter(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const input = document.getElementById('newsletter-contact');
+      const feedback = document.getElementById('newsletter-feedback');
+      const contact = input.value.trim();
+
+      if (contact.length < 3) return;
+
+      await postToNetlifyForms(form);
+      saveWaitlistEntry('ข่าวสารอัปเดตสินค้าใหม่ KAKA Digital', contact);
+      input.value = '';
+      feedback.textContent = '✓ ลงทะเบียนรับข่าวสารเรียบร้อยแล้ว ขอบคุณที่ติดตาม KAKA Digital ครับ';
+      feedback.classList.remove('hidden');
+      showToast('สมัครรับข่าวสารอัปเดตสินค้าใหม่เรียบร้อยแล้ว!');
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeModal('product-detail-modal');
+        closeModal('notify-modal');
+        closeModal('waitlist-summary-modal');
+        closeHeaderMenu();
+      }
+    });
+
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-4');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 3600);
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function copyHandle(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`คัดลอก ${label} (${text}) เรียบร้อยแล้ว!`);
+      } catch (err) {
+        showToast(`${label}: ${text}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
